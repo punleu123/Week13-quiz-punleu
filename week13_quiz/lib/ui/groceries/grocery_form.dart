@@ -54,7 +54,6 @@ class _GroceryFormState extends State<GroceryForm> {
 
   void onAdd() {
     if (_formKey.currentState!.validate()) {
- 
       // Create and return the new grocery
       Grocery newGrocery = Grocery(
         id: uuid.v4(),
@@ -68,16 +67,15 @@ class _GroceryFormState extends State<GroceryForm> {
   }
 
   String? validateName(String? value) {
-
     if (value == null || value.isEmpty) {
       return "Enter a name";
     }
 
-    if (value.length<10 || value.length>50) {
+    if (value.length < 10 || value.length > 50) {
       return "Enter a text btw 10 to 50 characters";
     }
 
-    return null;  //valid
+    return null; //valid
   }
 
   @override
@@ -111,25 +109,26 @@ class _GroceryFormState extends State<GroceryForm> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: DropdownButtonFormField<GroceryCategory>(
-                      initialValue: _selectedCategory,
-                      items: GroceryCategory.values
-                          .map(
-                            (g) => DropdownMenuItem<GroceryCategory>(
-                              value: g,
-                              child: Row(
-                                children: [
-                                  Container(
-                                    width: 15,
-                                    height: 15,
-                                    color: g.color,
+                      value: _selectedCategory,
+                      items:
+                          GroceryCategory.values
+                              .map(
+                                (g) => DropdownMenuItem<GroceryCategory>(
+                                  value: g,
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 15,
+                                        height: 15,
+                                        color: g.color,
+                                      ),
+                                      SizedBox(width: 10),
+                                      Text(g.name),
+                                    ],
                                   ),
-                                  SizedBox(width: 10),
-                                  Text(g.name),
-                                ],
-                              ),
-                            ),
-                          )
-                          .toList(),
+                                ),
+                              )
+                              .toList(),
                       onChanged: (value) {
                         if (value != null) {
                           setState(() {

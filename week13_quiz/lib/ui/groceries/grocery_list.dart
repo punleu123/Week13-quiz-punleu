@@ -4,13 +4,59 @@ import '../../models/grocery.dart';
 import 'grocery_form.dart';
 
 class GroceryList extends StatefulWidget {
-  const GroceryList({super.key});
+  const GroceryList({super.key, required this.tabId});
+
+  final String tabId;
 
   @override
   State<GroceryList> createState() => _GroceryListState();
 }
 
+enum Tab { groceryTab, searchTab }
+
 class _GroceryListState extends State<GroceryList> {
+  Tab currentTab = Tab.groceryTab;
+  @override
+  Widget build(BuildContext context) {
+    Widget content = const Center(child: Text('No items added yet.'));
+
+    if (dummyGroceryItems.isNotEmpty) {
+      //  Display groceries with an Item builder and  LIst Tile
+      content = ListView.builder(
+        itemCount: dummyGroceryItems.length,
+        itemBuilder:
+            (context, index) => GroceryTile(grocery: dummyGroceryItems[index]),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Your Grocery'),
+        actions: [IconButton(onPressed: onCreate, icon: const Icon(Icons.add))],
+      ),
+
+      body: IndexedStack(index: currentTab.index, children: [
+          content,
+          const Center(child: Text('Search functionality')),
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentTab.index,
+        selectedItemColor: Colors.red,
+        onTap: (index) {
+          setState(() {
+            currentTab = Tab.values[index];
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.local_grocery_store),
+            label: 'Grocery',
+          ),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+        ],
+      ),
+    );
+  }
 
   void onCreate() async {
     // Navigate to the form screen using the Navigator push
@@ -23,28 +69,6 @@ class _GroceryListState extends State<GroceryList> {
         dummyGroceryItems.add(newGrocery);
       });
     }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    Widget content = const Center(child: Text('No items added yet.'));
-
-    if (dummyGroceryItems.isNotEmpty) {
-      //  Display groceries with an Item builder and  LIst Tile
-      content = ListView.builder(
-        itemCount: dummyGroceryItems.length,
-        itemBuilder: (context, index) =>
-            GroceryTile(grocery: dummyGroceryItems[index]),
-      );
-    }
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Your Groceries'),
-        actions: [IconButton(onPressed: onCreate, icon: const Icon(Icons.add))],
-      ),
-      body: content,
-    );
   }
 }
 
